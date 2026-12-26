@@ -21,6 +21,7 @@ Everything else — code review, testing, deployment — Claude Code already doe
 | `/we:grill` | Domain modeling session. Challenges your plan, sharpens terminology, creates/updates CONTEXT.md and ADRs as decisions crystallise. |
 | `/we:setup` | Initializes a new project with CLAUDE.md, CONTEXT.md, ruff config, and pre-commit hooks. One-time setup that establishes the team standard. |
 | `/we:onboard` | Interactive onboarding session. Brings a new engineer up to speed on the domain language, ADRs, and code — tailored to their task. Surfaces doc gaps as it goes. |
+| `/we:new` | Creates a project from a base repository: asks for its name, owner, rules and brand, starts from the base's latest tag, runs the checks, and shows what will be created. Publishes to GitHub only after your explicit yes. |
 
 ## Commands
 
@@ -29,6 +30,7 @@ Skills are interactive; commands are one-shot. When a job has no back-and-forth,
 | Command | What it does |
 |---|---|
 | `/we:handoff` | Compacts the current conversation into a handoff doc so a fresh agent — or a teammate — can pick the work up. References existing artifacts by path instead of restating them; redacts secrets. |
+| `/we:update` | Brings a new version of the base into a project built on it, as a draft PR to be merged with a merge commit. Stops before changing anything when a conflict needs your decision. |
 
 ## Install
 
@@ -53,6 +55,22 @@ This creates:
 - `docs/adr/` — directory for architecture decisions
 - Ruff lint config in `pyproject.toml` (Python) or equivalent
 - `.pre-commit-config.yaml` for commit-time linting
+
+### Starting from a base
+
+When a base already has what the product needs, start from it instead of from an empty directory:
+
+```
+/we:new my-project
+```
+
+The project keeps the base as the git remote `base`, so it can bring each new version later:
+
+```
+/we:update
+```
+
+The default base is `dfliess/we-base`, which is private: you need read access to it. To use another one, name it: `/we:new my-project owner/repo`. A base needs version tags (`v1.2.3`) and a README section with the steps to create a project on it and to update it. Both commands follow that section instead of carrying a copy of it.
 
 ### Before building a feature
 
