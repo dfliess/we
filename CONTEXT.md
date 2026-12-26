@@ -12,6 +12,10 @@ _Avoid_: Command, tool, script
 An interactive domain modeling session (`/we:grill`) where the AI challenges the user's design, sharpens terminology, and updates CONTEXT.md and ADRs inline as decisions crystallise.
 _Avoid_: Interview, questionnaire, review
 
+**Base**:
+A repository that new projects start from as a clone, and whose versions they bring later with a merge. A project keeps it as the git remote `base`.
+_Avoid_: Template, boilerplate, starter, fork
+
 **CONTEXT.md**:
 A domain glossary that defines canonical terms and their avoided synonyms. Devoid of implementation details. One per bounded context.
 _Avoid_: Glossary file, domain doc, spec
